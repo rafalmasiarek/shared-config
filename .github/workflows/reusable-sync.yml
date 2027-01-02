@@ -3,7 +3,7 @@ name: Reusable shared config sync
 on:
   workflow_call:
     secrets:
-      GH_TOKEN:
+      OP_SERVICE_ACCOUNT_TOKEN:
         required: true
 
 jobs:
@@ -11,6 +11,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Load secrets from 1Password
+        uses: rafalmasiarek/load-secrets-action@latest
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          SECRETS_MAP: ${{ vars.SECRETS_MAP }}
+
       - name: Checkout shared config repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -24,5 +30,5 @@ jobs:
 
       - name: Sync files
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ env.SHARED_CONFIG_SYNC_TOKEN }}
         run: python scripts/sync.py

@@ -15,5 +15,4 @@ on:
 jobs:
   sync:
     uses: ./.github/workflows/reusable-sync.yml
-    secrets:
-      GH_TOKEN: ${{ secrets.SHARED_CONFIG_SYNC_TOKEN }}
+    secrets: inherit
